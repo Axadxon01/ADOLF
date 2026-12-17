@@ -103,6 +103,20 @@ def test_server_flow(monkeypatch):
     assert c.post("/api/chat", json={"message": "a"}, headers={"Authorization": "Bearer yolgon"}).status_code == 401
 
 
+def test_pdf_library_is_served_as_modules():
+    """PDF.js 6 is an ES module: index.html loads it through pdf-loader.js, and the server must send
+    .mjs as JavaScript or the browser refuses it (then PDF reading silently stops working)."""
+    from fastapi.testclient import TestClient
+    import server
+    c = TestClient(server.app)
+    page = c.get("/").text
+    assert '<script type="module" src="/pdf-loader.js"></script>' in page and "pdf.min.js" not in page
+    for path in ("/pdf-loader.js", "/vendor/pdf.min.mjs", "/vendor/pdf.worker.min.mjs"):
+        r = c.get(path)
+        assert r.status_code == 200 and "javascript" in r.headers["content-type"], path
+    assert c.get("/vendor/pdf.min.js").status_code == 404  # the old 3.x build with the font-eval hole is gone
+
+
 def test_server_login_lockout():
     from fastapi.testclient import TestClient
     import server

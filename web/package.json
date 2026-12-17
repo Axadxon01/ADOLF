@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@netlify/functions": "^2.8.2",
-    "pdfjs-dist": "3.11.174"
+    "pdfjs-dist": "6.5.438"
   },
-  "engines": { "node": ">=20" }
+  "engines": { "node": ">=22.13" }
 }

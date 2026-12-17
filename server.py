@@ -2,6 +2,7 @@
 import base64
 import binascii
 import logging
+import mimetypes
 import re
 import threading
 import time
@@ -17,6 +18,9 @@ from pydantic import BaseModel, Field
 import ai_core
 import security
 import tools
+
+# PDF.js ES modul (.mjs) fayllari: brauzer modulni faqat JavaScript turi bilan qabul qiladi
+mimetypes.add_type("text/javascript", ".mjs")
 
 logger = logging.getLogger("adolf.server")
 app = FastAPI(title="ADOLF", docs_url=None, redoc_url=None, openapi_url=None)

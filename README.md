@@ -34,6 +34,7 @@ Lokal sinash: `cd web && npm install && npx netlify dev` (o'zgaruvchilarni `web/
 - Kirish urinishlari cheklangan (Netlify `rateLimit` + qo'shimcha qulf).
 - Qattiq CSP va xavfsizlik sarlavhalari (`netlify.toml`), chat javoblari faqat `textContent` orqali chiqariladi.
 - Kod hech qayerda ishga tushirilmaydi (eski `exec` olib tashlangan).
+- PDF'lar PDF.js 6 bilan o'qiladi (`isEvalSupported: false`): eski 3.x versiyadagi "zararli PDF ochilganda JavaScript bajarilishi" zaifligi (CVE-2024-4367) yopilgan. Fayllar ES modul (`.mjs`), server ularni JavaScript turi bilan beradi.
 - Vazifalar va suhbat tarixi faqat foydalanuvchi brauzerida (localStorage) saqlanadi.
 
 ## Render / lokal (FastAPI + HUD interfeys)

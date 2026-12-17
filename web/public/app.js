@@ -943,8 +943,8 @@ $("pdf-input").addEventListener("change", async (e) => {
   if (file.size > 15 * 1024 * 1024) { status.textContent = "Fayl juda katta (15 MB gacha)."; return; }
   status.textContent = "O'qilmoqda…";
   try {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = "/vendor/pdf.worker.min.js";
-    const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+    // isEvalSupported: false — PDF ichidagi shriftlar kod sifatida bajarilmaydi (CVE-2024-4367 kabi hujumlarga qarshi)
+    const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
     const n = Math.min(pdf.numPages, MAX_PAGES);
     let text = "";
     for (let p = 1; p <= n && text.length < 6000; p++) {
